@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adeyemi Emmanuel | Professional Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+        .hero-blob {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 15s linear infinite alternate;
+        }
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            100% { border-radius: 40% 60% 50% 50% / 50% 60% 40% 50%; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- NAVIGATION -->
+    <header class="fixed top-0 w-full z-50 glass border-b border-slate-200">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">PamSam</h1>
+            
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="font-medium hover:text-blue-600 transition">Home</a>
+                <a href="#about" class="font-medium hover:text-blue-600 transition">About</a>
+                <a href="#skills" class="font-medium hover:text-blue-600 transition">Skills</a>
+                <a href="#projects" class="font-medium hover:text-blue-600 transition">Projects</a>
+                <a href="#experience" class="font-medium hover:text-blue-600 transition">Experience</a>
+                <a href="#contact" class="bg-blue-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 transition shadow-lg shadow-blue-200">Hire Me</a>
+            </nav>
+
+            <button class="md:hidden text-slate-800" id="menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 flex flex-col p-6 space-y-4 shadow-xl">
+            <a href="#home" class="mobile-link text-lg font-medium">Home</a>
+            <a href="#about" class="mobile-link text-lg font-medium">About</a>
+            <a href="#skills" class="mobile-link text-lg font-medium">Skills</a>
+            <a href="#projects" class="mobile-link text-lg font-medium">Projects</a>
+            <a href="#contact" class="mobile-link text-lg font-medium text-blue-600">Contact</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="min-h-screen flex items-center pt-20 bg-gradient-to-b from-blue-50 to-white">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-sm font-bold mb-6">Available for Freelance</span>
+                <h2 class="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+                    Crafting <span class="text-blue-600">Digital</span> Excellence
+                </h2>
+                <p class="text-xl text-slate-600 mb-8 max-w-lg">
+                    Hi, I'm Adeyemi Emmanuel. I bridge the gap between complex logic and beautiful design through modern front-end engineering.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-all transform hover:-translate-y-1 shadow-xl shadow-blue-200">Explore Projects</a>
+                    <a href="#contact" class="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-xl font-bold hover:bg-slate-50 transition-all transform hover:-translate-y-1">Contact Me</a>
+                </div>
+                <div class="mt-12 flex items-center gap-6">
+                    <div class="flex -space-x-3">
+                        <div class="w-12 h-12 rounded-full bg-slate-200 border-2 border-white flex items-center justify-center text-xs font-bold">HTML</div>
+                        <div class="w-12 h-12 rounded-full bg-blue-200 border-2 border-white flex items-center justify-center text-xs font-bold">JS</div>
+                        <div class="w-12 h-12 rounded-full bg-indigo-200 border-2 border-white flex items-center justify-center text-xs font-bold">React</div>
+                    </div>
+                    <p class="text-sm text-slate-500 font-medium tracking-wide uppercase">Stack Optimized for 2026</p>
+                </div>
+            </div>
+            <div class="relative reveal delay-200">
+                <div class="hero-blob bg-blue-600 w-full aspect-square max-w-md mx-auto relative z-10 overflow-hidden shadow-2xl">
+                    <!-- Placeholder for profile - replace src with your profile.jpg -->
+                    <img src="/profile.jpg" alt="Adeyemi" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-100 rounded-full blur-3xl -z-10"></div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-blue-100 rounded-full blur-3xl -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="bg-blue-600 py-12">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
+            <div>
+                <h4 class="text-4xl font-bold mb-1">7+</h4>
+                <p class="text-blue-100 opacity-80">Projects Completed</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-bold mb-1">1+</h4>
+                <p class="text-blue-100 opacity-80">Years Experience</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-bold mb-1">100%</h4>
+                <p class="text-blue-100 opacity-80">Client Satisfaction</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-bold mb-1">24/7</h4>
+                <p class="text-blue-100 opacity-80">Quick Support</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="text-3xl font-extrabold mb-6">About My Journey</h2>
+                <div class="space-y-4 text-slate-600 leading-relaxed">
+                    <p>I’m a passionate front-end developer based in Owerri, Nigeria. My journey started with a curiosity for how the web works, which evolved into a professional career building high-impact digital solutions.</p>
+                    <p>I specialize in creating user-centric experiences. Whether it's a corporate website for a global brand or a dynamic dashboard for a startup, I focus on performance, accessibility, and visual harmony.</p>
+                    <p>Currently, I'm deep-diving into <strong>React.js</strong> and <strong>Figma</strong> to master the full lifecycle of a digital product—from initial sketch to final deployment.</p>
+                </div>
+                <div class="mt-8 grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-100">
+                        <p class="font-bold text-blue-600">Location</p>
+                        <p class="text-sm">FUTO, Imo State, Nigeria</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-100">
+                        <p class="font-bold text-blue-600">Employment</p>
+                        <p class="text-sm">Open for Roles</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 reveal delay-200">
+                <div class="space-y-4 mt-8">
+                    <div class="bg-blue-50 p-6 rounded-2xl">
+                        <i data-lucide="zap" class="text-blue-600 mb-4"></i>
+                        <h4 class="font-bold">Fast Performance</h4>
+                        <p class="text-xs text-slate-500">I build sites that load instantly.</p>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-2xl">
+                        <i data-lucide="shield-check" class="text-slate-900 mb-4"></i>
+                        <h4 class="font-bold">Clean Code</h4>
+                        <p class="text-xs text-slate-500">Maintainable and scalable logic.</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-slate-900 p-6 rounded-2xl text-white">
+                        <i data-lucide="smartphone" class="text-blue-400 mb-4"></i>
+                        <h4 class="font-bold">Responsive</h4>
+                        <p class="text-xs text-slate-400">Perfect on every screen size.</p>
+                    </div>
+                    <div class="bg-indigo-50 p-6 rounded-2xl">
+                        <i data-lucide="layout" class="text-indigo-600 mb-4"></i>
+                        <h4 class="font-bold">Modern Design</h4>
+                        <p class="text-xs text-slate-500">Aesthetics meet usability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-extrabold mb-4">My Technical Arsenal</h2>
+            <p class="text-slate-600 mb-16 max-w-2xl mx-auto">I constantly evolve my tech stack to stay ahead in the ever-changing web ecosystem.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- Skill Card -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 transition-all hover:shadow-xl reveal">
+                    <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center mx-auto mb-4 font-bold">H</div>
+                    <p class="font-bold">HTML5</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 transition-all hover:shadow-xl reveal delay-75">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mx-auto mb-4 font-bold">C</div>
+                    <p class="font-bold">CSS3</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 transition-all hover:shadow-xl reveal delay-150">
+                    <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-lg flex items-center justify-center mx-auto mb-4 font-bold">JS</div>
+                    <p class="font-bold">JavaScript</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 transition-all hover:shadow-xl reveal delay-200">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-400 rounded-lg flex items-center justify-center mx-auto mb-4 font-bold">R</div>
+                    <p class="font-bold">React.js</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 transition-all hover:shadow-xl reveal delay-300">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mx-auto mb-4 font-bold">G</div>
+                    <p class="font-bold">Git/GitHub</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:border-blue-500 transition-all hover:shadow-xl reveal delay-400">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mx-auto mb-4 font-bold">F</div>
+                    <p class="font-bold">Figma</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-4xl font-extrabold mb-4">Portfolio Highlights</h2>
+                    <p class="text-slate-600">A collection of web applications I've built recently.</p>
+                </div>
+                <a href="#" class="text-blue-600 font-bold hover:underline">View All Projects →</a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Project 1 -->
+                <div class="group reveal">
+                    <div class="relative overflow-hidden rounded-2xl mb-6">
+                        <img src="/oil-reserve.jpg" class="w-full h-64 object-cover transform transition group-hover:scale-110" alt="OilServ">
+                        <div class="absolute inset-0 bg-blue-600 bg-opacity-0 group-hover:bg-opacity-80 transition flex items-center justify-center space-x-4 opacity-0 group-hover:opacity-100">
+                            <a href="#" class="bg-white p-3 rounded-full text-blue-600 hover:bg-slate-100"><i data-lucide="external-link"></i></a>
+                            <a href="#" class="bg-white p-3 rounded-full text-blue-600 hover:bg-slate-100"><i data-lucide="github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">OilServ Pro</h3>
+                    <p class="text-slate-500 mb-4">High-end corporate interface for energy sector logistics and fleet management.</p>
+                    <div class="flex gap-2">
+                        <span class="text-[10px] font-bold px-2 py-1 bg-slate-100 rounded uppercase">Tailwind</span>
+                        <span class="text-[10px] font-bold px-2 py-1 bg-slate-100 rounded uppercase">JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group reveal delay-100">
+                    <div class="relative overflow-hidden rounded-2xl mb-6 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1510070112810-d4e9a46d9e91?w=800" class="w-full h-64 object-cover transform transition group-hover:scale-110" alt="Quiz App">
+                        <div class="absolute inset-0 bg-blue-600 bg-opacity-0 group-hover:bg-opacity-80 transition flex items-center justify-center space-x-4 opacity-0 group-hover:opacity-100">
+                            <a href="#" class="bg-white p-3 rounded-full text-blue-600 hover:bg-slate-100"><i data-lucide="external-link"></i></a>
+                            <a href="#" class="bg-white p-3 rounded-full text-blue-600 hover:bg-slate-100"><i data-lucide="github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Elite Quiz Platform</h3>
+                    <p class="text-slate-500 mb-4">Interactive learning application with real-time scoring and achievement badges.</p>
+                    <div class="flex gap-2">
+                        <span class="text-[10px] font-bold px-2 py-1 bg-slate-100 rounded uppercase">React</span>
+                        <span class="text-[10px] font-bold px-2 py-1 bg-slate-100 rounded uppercase">Firebase</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group reveal delay-200">
+                    <div class="relative overflow-hidden rounded-2xl mb-6 shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" class="w-full h-64 object-cover transform transition group-hover:scale-110" alt="Dashboard">
+                        <div class="absolute inset-0 bg-blue-600 bg-opacity-0 group-hover:bg-opacity-80 transition flex items-center justify-center space-x-4 opacity-0 group-hover:opacity-100">
+                            <a href="#" class="bg-white p-3 rounded-full text-blue-600 hover:bg-slate-100"><i data-lucide="external-link"></i></a>
+                            <a href="#" class="bg-white p-3 rounded-full text-blue-600 hover:bg-slate-100"><i data-lucide="github"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Admin Dashboard v2</h3>
+                    <p class="text-slate-500 mb-4">Clean SaaS dashboard UI with light/dark modes and dynamic data visualization.</p>
+                    <div class="flex gap-2">
+                        <span class="text-[10px] font-bold px-2 py-1 bg-slate-100 rounded uppercase">Chart.js</span>
+                        <span class="text-[10px] font-bold px-2 py-1 bg-slate-100 rounded uppercase">CSS Grid</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section class="py-24 bg-slate-900 text-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-extrabold mb-16 text-center">My Design Process</h2>
+            <div class="grid md:grid-cols-4 gap-8 relative">
+                <!-- Line -->
+                <div class="hidden md:block absolute top-10 left-0 w-full h-0.5 bg-slate-800 -z-10"></div>
+                
+                <div class="text-center reveal">
+                    <div class="w-20 h-20 rounded-full bg-blue-600 flex items-center justify-center mx-auto mb-6 text-2xl font-bold">01</div>
+                    <h4 class="font-bold mb-2">Discovery</h4>
+                    <p class="text-sm text-slate-400">Understanding client goals and audience needs.</p>
+                </div>
+                <div class="text-center reveal delay-100">
+                    <div class="w-20 h-20 rounded-full bg-slate-800 border-4 border-blue-600 flex items-center justify-center mx-auto mb-6 text-2xl font-bold">02</div>
+                    <h4 class="font-bold mb-2">Wireframing</h4>
+                    <p class="text-sm text-slate-400">Mapping out the structure and flow of the site.</p>
+                </div>
+                <div class="text-center reveal delay-200">
+                    <div class="w-20 h-20 rounded-full bg-slate-800 border-4 border-blue-600 flex items-center justify-center mx-auto mb-6 text-2xl font-bold">03</div>
+                    <h4 class="font-bold mb-2">Development</h4>
+                    <p class="text-sm text-slate-400">Writing optimized, clean, and responsive code.</p>
+                </div>
+                <div class="text-center reveal delay-300">
+                    <div class="w-20 h-20 rounded-full bg-slate-800 border-4 border-blue-600 flex items-center justify-center mx-auto mb-6 text-2xl font-bold">04</div>
+                    <h4 class="font-bold mb-2">Deployment</h4>
+                    <p class="text-sm text-slate-400">Rigorous testing and final launch to the web.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="py-24 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-extrabold mb-16 text-center">Work Experience</h2>
+            <div class="space-y-12">
+                <div class="flex flex-col md:flex-row gap-6 reveal">
+                    <div class="md:w-1/4">
+                        <p class="text-blue-600 font-bold">2026 - Present</p>
+                        <p class="text-sm text-slate-500 italic">Freelance</p>
+                    </div>
+                    <div class="md:w-3/4 border-l-2 border-slate-100 pl-8 pb-4 relative">
+                        <div class="absolute -left-1.5 top-2 w-3 h-3 bg-blue-600 rounded-full"></div>
+                        <h4 class="text-xl font-bold mb-2">Lead Web Developer @ PamSam</h4>
+                        <p class="text-slate-600">Building custom business websites and landing pages for SMEs. Optimized load speeds by 40% and improved SEO rankings for 10+ clients.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row gap-6 reveal delay-100">
+                    <div class="md:w-1/4">
+                        <p class="text-blue-600 font-bold">2025 - 2026</p>
+                        <p class="text-sm text-slate-500 italic">OilServ Pro</p>
+                    </div>
+                    <div class="md:w-3/4 border-l-2 border-slate-100 pl-8 pb-4 relative">
+                        <div class="absolute -left-1.5 top-2 w-3 h-3 bg-slate-300 rounded-full"></div>
+                        <h4 class="text-xl font-bold mb-2">Junior Front-End Developer</h4>
+                        <p class="text-slate-600">Collaborated on building the core corporate platform. Worked primarily with HTML, CSS, and Vanilla JavaScript to maintain site responsiveness.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-extrabold mb-16 text-center">What Clients Say</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl shadow-sm reveal">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"Adeyemi transformed our messy internal portal into a sleek, professional dashboard. The efficiency gain has been incredible."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-100"></div>
+                        <div>
+                            <p class="font-bold text-sm">John D.</p>
+                            <p class="text-xs text-slate-400">CEO, TechAfrica</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm reveal delay-100">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"He understands modern design trends perfectly. Our new landing page has double the conversion rate of the old one."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-indigo-100"></div>
+                        <div>
+                            <p class="font-bold text-sm">Sarah Akpan</p>
+                            <p class="text-xs text-slate-400">Marketing Lead</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl shadow-sm reveal delay-200">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i><i data-lucide="star" class="w-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-600 italic mb-6">"Incredible attention to detail. The code is so clean that our internal team had no issues scaling it further."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-slate-100"></div>
+                        <div>
+                            <p class="font-bold text-sm">Mike O.</p>
+                            <p class="text-xs text-slate-400">Product Manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto bg-slate-900 rounded-[3rem] overflow-hidden flex flex-col lg:flex-row shadow-2xl reveal">
+                <div class="p-12 lg:w-1/2 bg-blue-600 text-white flex flex-col justify-center">
+                    <h2 class="text-4xl font-extrabold mb-6">Let's work together</h2>
+                    <p class="text-blue-100 mb-10">Have a project in mind? Looking for a new addition to your team? I'm always open to talking about new opportunities.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center"><i data-lucide="mail" class="w-5"></i></div>
+                            <p>adeyemiemmanuel697@gmail.com</p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center"><i data-lucide="map-pin" class="w-5"></i></div>
+                            <p>Owerri, Imo State, Nigeria</p>
+                        </div>
+                        <div class="flex gap-4 pt-6">
+                            <a href="#" class="w-10 h-10 border border-blue-400 rounded-full flex items-center justify-center hover:bg-white hover:text-blue-600 transition"><i data-lucide="linkedin" class="w-5"></i></a>
+                            <a href="#" class="w-10 h-10 border border-blue-400 rounded-full flex items-center justify-center hover:bg-white hover:text-blue-600 transition"><i data-lucide="github" class="w-5"></i></a>
+                            <a href="#" class="w-10 h-10 border border-blue-400 rounded-full flex items-center justify-center hover:bg-white hover:text-blue-600 transition"><i data-lucide="twitter" class="w-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="p-12 lg:w-1/2 bg-white flex flex-col justify-center" id="contact-form">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Name</label>
+                            <input type="text" placeholder="John Doe" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 transition" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Email</label>
+                            <input type="email" placeholder="john@example.com" class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 transition" required>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Message</label>
+                        <textarea rows="4" placeholder="Tell me about your project..." class="w-full px-4 py-3 bg-slate-50 border border-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-600 transition" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-100">Send Message</button>
+                    <p id="form-status" class="mt-4 text-center text-sm font-medium hidden"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 bg-slate-50 border-t border-slate-200">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-xl font-extrabold mb-6">PamSam</h2>
+            <p class="text-slate-500 text-sm mb-6 max-w-sm mx-auto">Designing and coding beautifully simple things, and I love what I do.</p>
+            <div class="flex justify-center space-x-8 mb-8">
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition">Privacy</a>
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition">Terms</a>
+                <a href="#" class="text-slate-400 hover:text-blue-600 transition">Contact</a>
+            </div>
+            <p class="text-slate-400 text-xs">© 2026 Adeyemi Emmanuel. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Initialize Icons
+        lucide.createIcons();
+
+        // 2. Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Intersection Observer for Scroll Animations
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // 4. Form Handling with User Feedback
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = contactForm.querySelector('button');
+            btn.disabled = true;
+            btn.innerText = "Sending...";
+
+            // Mock submission delay
+            setTimeout(() => {
+                contactForm.reset();
+                btn.disabled = false;
+                btn.innerText = "Send Message";
+                formStatus.innerText = "Message sent successfully! I'll get back to you soon.";
+                formStatus.classList.remove('hidden', 'text-red-600');
+                formStatus.classList.add('text-green-600');
+            }, 1500);
+        });
+
+        // 5. Smooth Sticky Header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+                header.classList.remove('py-4');
+                header.classList.add('py-2');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('py-4');
+                header.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+</html>
+
